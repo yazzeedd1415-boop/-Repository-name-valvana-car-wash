@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { FormEvent, useMemo, useState } from "react";
 
 type View = "overview" | "booking" | "orders" | "customers" | "services";
@@ -185,10 +186,10 @@ export default function Home() {
   return (
     <main className="app-shell" dir="rtl">
       <aside className="sidebar" aria-label="التنقل الرئيسي">
-        <button className="brand" onClick={() => setView("overview")} aria-label="الرئيسية">
-          <span className="brand-mark"><i /></span>
+        <button className="brand" onClick={() => setView("overview")} aria-label="فالڤانا لغسيل السيارات — الرئيسية">
+          <Image className="brand-mark" src="/brand/valvana-v-gold.png" alt="" width={41} height={41} unoptimized />
           <span>
-            <strong>VALVANA</strong>
+            <Image className="brand-wordmark" src="/brand/valvana-wordmark-gold.png" alt="VALVANA" width={112} height={19} unoptimized />
             <small>WASH MANAGEMENT</small>
           </span>
         </button>
@@ -223,9 +224,12 @@ export default function Home() {
 
       <section className="main-area">
         <header className="topbar">
-          <div>
-            <p className="eyebrow">الأحد، ٩ أغسطس ٢٠٢٦</p>
-            <h1>{navItems.find((item) => item.id === view)?.label}</h1>
+          <div className="topbar-heading">
+            <Image className="mobile-brand-mark" src="/brand/valvana-v-gold.png" alt="فالڤانا" width={34} height={34} unoptimized />
+            <div>
+              <p className="eyebrow">الأحد، ٩ أغسطس ٢٠٢٦</p>
+              <h1>{navItems.find((item) => item.id === view)?.label}</h1>
+            </div>
           </div>
           <div className="topbar-actions">
             <button className="ghost-button" aria-label="التنبيهات">التنبيهات <span>٣</span></button>
@@ -298,7 +302,7 @@ export default function Home() {
                 </div>
                 <div className="loyalty-card">
                   <div className="loyalty-head">
-                    <span className="brand-mark small"><i /></span>
+                    <Image className="brand-mark" src="/brand/valvana-v-gold.png" alt="" width={34} height={34} unoptimized />
                     <div><small>عميل مميز</small><strong>سلمان القحطاني</strong></div>
                     <b>GOLD</b>
                   </div>
