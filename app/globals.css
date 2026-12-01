@@ -33,12 +33,10 @@ button { cursor: pointer; }
 }
 .brand { display: flex; align-items: center; gap: 12px; padding: 0 4px 26px; color: white; border: 0; background: none; text-align: right; }
 .brand span:last-child { display: flex; flex-direction: column; }
-.brand strong { font-size: 18px; letter-spacing: .18em; line-height: 1.1; }
+.brand-wordmark { display: block; height: auto; }
 .brand small { margin-top: 4px; color: #8f928d; font-size: 8px; letter-spacing: .16em; direction: ltr; }
-.brand-mark { position: relative; display: grid; place-items: center; width: 41px; height: 41px; border-radius: 14px 14px 18px 18px; background: linear-gradient(145deg, #e1c981, #9d792d); transform: rotate(45deg); box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
-.brand-mark i { width: 13px; height: 20px; border: 2px solid #171816; border-right-width: 5px; border-radius: 2px 10px 10px 2px; transform: rotate(-45deg); }
-.brand-mark.small { width: 34px; height: 34px; border-radius: 11px 11px 15px 15px; }
-.brand-mark.small i { width: 10px; height: 16px; }
+.brand-mark { display: block; flex-shrink: 0; object-fit: contain; }
+.mobile-brand-mark { display: none; }
 .branch-card { padding: 15px; border: 1px solid #2e302f; background: #141515; border-radius: 16px; display: flex; flex-direction: column; gap: 7px; }
 .eyebrow { margin: 0; color: #8a8c87; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
 .eyebrow.gold, .gold-text { color: var(--gold) !important; }
@@ -116,7 +114,7 @@ button { cursor: pointer; }
 .status.washing { color: #8b691f; background: #f6ecd2; }.status.confirmed { color: #1e7351; background: #e1f1e9; }.status.waiting { color: #6a6d66; background: #eeeeea; }.status.completed { color: #325c7c; background: #e2edf5; }
 .loyalty-card { padding: 20px; color: white; background: linear-gradient(135deg, #0e0f0f, #28251c); border: 1px solid #4a402b; border-radius: 17px; box-shadow: 0 16px 34px rgba(15,14,10,.17); }
 .loyalty-head { display: flex; align-items: center; gap: 10px; }
-.loyalty-head > div:not(.brand-mark) { display: flex; flex-direction: column; gap: 2px; }
+.loyalty-head > div { display: flex; flex-direction: column; gap: 2px; }
 .loyalty-head small { color: #8f918d; font-size: 8px; }.loyalty-head strong { font-size: 11px; }.loyalty-head > b { margin-right: auto; color: var(--gold); font-size: 9px; letter-spacing: .12em; }
 .stamps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 22px 0 18px; direction: rtl; }
 .stamp { position: relative; height: 46px; display: grid; place-items: center; border-radius: 12px; border: 1px dashed #454641; color: #666963; font-size: 12px; }
@@ -191,6 +189,8 @@ input:focus, select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgb
 
 @media (max-width: 760px) {
   .sidebar { display: none; }
+  .topbar-heading { display: flex; align-items: center; gap: 8px; }
+  .mobile-brand-mark { display: block; flex-shrink: 0; }
   .main-area { width: 100%; margin-right: 0; padding-bottom: 76px; }
   .topbar { height: 76px; padding: 0 17px; }
   .topbar h1 { font-size: 18px; }.topbar .eyebrow, .ghost-button, .avatar { display: none; }
